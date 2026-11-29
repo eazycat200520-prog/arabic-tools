@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منشئ السيرة الذاتية</title><style>
+:root{--bg:#0f0b1e;--card:#1a1433;--c2:#241c47;--t:#f3f0ff;--m:#a79fd0;--p:#8b5cf6;--a:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3b1d8f55,transparent),var(--bg);color:var(--t);min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:10px 0 4px}h1 span{background:linear-gradient(90deg,var(--p),var(--a));-webkit-background-clip:text;color:transparent}
+p.s{color:var(--m);margin:0 0 16px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:var(--c2);color:var(--t);font:inherit;font-size:16px}
+textarea{min-height:80px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--p),#6366f1)}
+button.g{background:var(--c2);border:1px solid #ffffff22}
+.big{font-size:34px;font-weight:800;color:var(--ok)}
+.k{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ffffff18}
+.k:last-child{border:0}
+a.back{color:var(--a);text-decoration:none;font-size:14px}
+.foot{color:var(--m);font-size:12px;text-align:center;margin:20px 0}
+.w{max-width:1000px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.row{border:1px dashed #ffffff22;border-radius:12px;padding:10px;margin-top:10px}
+#cv{background:#fff;color:#1b1b1f;border-radius:6px;padding:28px;min-height:520px;font-size:14px;line-height:1.7;border-top:10px solid var(--ac,#6d28d9)}
+#cv h2{margin:0;font-size:28px}#cv .t{color:var(--ac,#6d28d9);font-weight:700;margin-bottom:6px}
+#cv .ct{color:#555;font-size:13px;margin-bottom:12px}
+#cv h3{border-bottom:2px solid var(--ac,#6d28d9);color:var(--ac,#6d28d9);margin:16px 0 6px;font-size:16px;padding-bottom:2px}
+#cv .it b{display:block}#cv .it small{color:#666}#cv ul{margin:4px 0;padding-inline-start:20px}
+.sk span{display:inline-block;background:#f1ecff;color:#333;border-radius:20px;padding:2px 12px;margin:2px;font-size:13px}
+@media print{body{background:#fff}.no{display:none!important}.w{max-width:none;padding:0}.g2{display:block}#cv{border-radius:0;min-height:0}}
+</style></head><body><div class="w">
+<div class="no"><a class="back" href="./">← كل الأدوات</a>
+<h1><span>منشئ السيرة الذاتية</span></h1>
+<p class="s">املا البيانات وشوف سيرتك بتتكوّن قدامك، وبعدين نزّلها PDF. بياناتك بتفضل على جهازك ومش بتتبعت لأي مكان.</p></div>
+<div class="g2"><div class="no">
+<div class="card"><div class="r"><div><label>الاسم</label><input id="name"></div><div><label>المسمى الوظيفي</label><input id="title"></div>
+<div><label>الموبايل</label><input id="phone" inputmode="tel"></div><div><label>الإيميل</label><input id="mail" inputmode="email"></div>
+<div><label>المدينة</label><input id="city"></div><div><label>اللون</label><select id="col"><option value="#6d28d9">بنفسجي</option><option value="#0e7490">تركواز</option><option value="#166534">أخضر</option><option value="#1e293b">كحلي</option><option value="#b91c1c">أحمر</option></select></div></div>
+<label>نبذة عنك</label><textarea id="sum"></textarea></div>
+<div class="card"><b>الخبرات</b><div id="exps"></div><button class="g" style="margin-top:10px" onclick="add('exps','exp')">+ خبرة</button></div>
+<div class="card"><b>التعليم</b><div id="edus"></div><button class="g" style="margin-top:10px" onclick="add('edus','edu')">+ مؤهل</button></div>
+<div class="card"><label>المهارات (افصل بينها بفاصلة)</label><input id="skills"><label>اللغات (افصل بينها بفاصلة)</label><input id="langs"></div>
+<button onclick="print()">تنزيل PDF / طباعة</button> <button class="g" onclick="demo()">جرّب بيانات تجريبية</button>
+</div>
+<div id="cv"></div></div>
+<div class="foot no">في نافذة الطباعة اختر "حفظ كـ PDF".</div></div>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function add(box,k,v){v=v||{};const d=document.createElement('div');d.className='row '+k;
+d.innerHTML=k=='exp'?`<input data-f=a placeholder="المسمى والشركة" value="${E(v.a)}"><div class=r><input data-f=b placeholder="من - إلى" value="${E(v.b)}"><span></span></div><textarea data-f=c placeholder="مهامك وإنجازاتك (كل سطر نقطة)">${E(v.c)}</textarea><button class=g onclick="this.parentNode.remove();draw()">حذف</button>`
+:`<input data-f=a placeholder="المؤهل" value="${E(v.a)}"><input data-f=b placeholder="الجهة والسنة" value="${E(v.b)}"><button class=g onclick="this.parentNode.remove();draw()">حذف</button>`;
+d.addEventListener('input',draw);$(box).appendChild(d);draw()}
+function rows(k){return[...document.querySelectorAll('.row.'+k)].map(r=>{const o={};r.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o})}
+function draw(){const cv=$('cv');cv.style.setProperty('--ac',$('col').value);
+const ct=[$('phone').value,$('mail').value,$('city').value].filter(Boolean).map(E).join(' • ');
+let h=`<h2>${E($('name').value)||'اسمك هنا'}</h2><div class=t>${E($('title').value)}</div><div class=ct>${ct}</div>`;
+if($('sum').value)h+=`<h3>نبذة</h3><div>${E($('sum').value)}</div>`;
+const ex=rows('exp').filter(x=>x.a);if(ex.length)h+='<h3>الخبرات</h3>'+ex.map(x=>`<div class=it><b>${E(x.a)}</b><small>${E(x.b)}</small><ul>${E(x.c).split('\n').filter(Boolean).map(l=>'<li>'+l+'</li>').join('')}</ul></div>`).join('');
+const ed=rows('edu').filter(x=>x.a);if(ed.length)h+='<h3>التعليم</h3>'+ed.map(x=>`<div class=it><b>${E(x.a)}</b><small>${E(x.b)}</small></div>`).join('');
+const sp=s=>$(s).value.split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+if(sp('skills').length)h+='<h3>المهارات</h3><div class=sk>'+sp('skills').map(x=>`<span>${E(x)}</span>`).join('')+'</div>';
+if(sp('langs').length)h+='<h3>اللغات</h3><div class=sk>'+sp('langs').map(x=>`<span>${E(x)}</span>`).join('')+'</div>';
+cv.innerHTML=h;try{localStorage.cv=JSON.stringify(save())}catch(e){}}
+const ids=['name','title','phone','mail','city','col','sum','skills','langs'];
+function save(){const o={};ids.forEach(i=>o[i]=$(i).value);o.exp=rows('exp');o.edu=rows('edu');return o}
+function load(o){ids.forEach(i=>$(i).value=o[i]||$(i).value);$('exps').innerHTML='';$('edus').innerHTML='';(o.exp||[]).forEach(v=>add('exps','exp',v));(o.edu||[]).forEach(v=>add('edus','edu',v));draw()}
+function demo(){load({name:'أحمد محمد علي',title:'موظف استقبال فندقي',phone:'01000000000',mail:'ahmed@example.com',city:'القاهرة',col:'#6d28d9',sum:'خبرة 4 سنوات في استقبال النزلاء وإدارة الحجوزات، ومهارات تواصل ممتازة.',skills:'خدمة العملاء, نظام Opera, إدارة الحجوزات, العمل تحت ضغط',langs:'العربية (الأم), الإنجليزية (جيد جدًا)',exp:[{a:'موظف استقبال - فندق خمس نجوم',b:'2022 - الآن',c:'استقبال وتسجيل النزلاء\nالتعامل مع الشكاوى وحلها\nإدارة الحجوزات على النظام'}],edu:[{a:'بكالوريوس سياحة وفنادق',b:'جامعة حلوان - 2021'}]})}
+document.querySelectorAll('input:not([data-f]),textarea:not([data-f]),select').forEach(e=>e.addEventListener('input',draw));
+try{const s=JSON.parse(localStorage.cv||'null');if(s)load(s);else{add('exps','exp');add('edus','edu')}}catch(e){add('exps','exp');add('edus','edu')}
+</script></body></html>
