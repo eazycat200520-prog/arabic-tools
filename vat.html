@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حاسبة الضريبة والخصم والنسبة</title><style>
+:root{--bg:#0f0b1e;--card:#1a1433;--c2:#241c47;--t:#f3f0ff;--m:#a79fd0;--p:#8b5cf6;--a:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3b1d8f55,transparent),var(--bg);color:var(--t);min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:10px 0 4px}h1 span{background:linear-gradient(90deg,var(--p),var(--a));-webkit-background-clip:text;color:transparent}
+p.s{color:var(--m);margin:0 0 16px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:var(--c2);color:var(--t);font:inherit;font-size:16px}
+textarea{min-height:80px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--p),#6366f1)}
+button.g{background:var(--c2);border:1px solid #ffffff22}
+.big{font-size:34px;font-weight:800;color:var(--ok)}
+.k{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ffffff18}
+.k:last-child{border:0}
+a.back{color:var(--a);text-decoration:none;font-size:14px}
+.foot{color:var(--m);font-size:12px;text-align:center;margin:20px 0}
+</style></head><body><div class="w">
+<a class="back" href="./">← كل الأدوات</a>
+<h1><span>حاسبة الضريبة والخصم والنسبة</span></h1>
+<p class="s">أضف أو استخرج ضريبة القيمة المضافة، واحسب الخصم، ونسبة الزيادة أو النقص، في ثانية.</p>
+<div class="card"><b>ضريبة القيمة المضافة</b><div class="r"><div><label>المبلغ</label><input id="a" type="number" inputmode="decimal" value="1000"></div><div><label>نسبة الضريبة %</label><input id="v" type="number" inputmode="decimal" value="14"></div></div>
+<label>المبلغ المُدخل</label><select id="m"><option value="ex">قبل الضريبة (أضف الضريبة)</option><option value="in">شامل الضريبة (استخرج الضريبة)</option></select><div id="o1" style="margin-top:10px"></div></div>
+<div class="card"><b>الخصم</b><div class="r"><div><label>السعر الأصلي</label><input id="p" type="number" inputmode="decimal" value="2000"></div><div><label>نسبة الخصم %</label><input id="dp" type="number" inputmode="decimal" value="25"></div></div><div id="o2" style="margin-top:10px"></div></div>
+<div class="card"><b>نسبة التغيّر</b><div class="r"><div><label>القيمة القديمة</label><input id="x" type="number" inputmode="decimal" value="8000"></div><div><label>القيمة الجديدة</label><input id="y" type="number" inputmode="decimal" value="9200"></div></div><div id="o3" style="margin-top:10px"></div></div>
+<div class="foot">نسبة الضريبة قابلة للتعديل. راجع النسبة الرسمية الحالية قبل استخدامها في فواتير رسمية.</div>
+<script>
+const $=i=>document.getElementById(i),n=i=>parseFloat($(i).value)||0,f=x=>x.toLocaleString('ar-EG',{maximumFractionDigits:2});
+function go(){const a=n('a'),r=n('v')/100;let net,tax,tot;
+if($('m').value=='ex'){net=a;tax=a*r;tot=a+tax}else{tot=a;net=a/(1+r);tax=tot-net}
+$('o1').innerHTML=`<div class="k"><span>قبل الضريبة</span><b>${f(net)}</b></div><div class="k"><span>قيمة الضريبة</span><b>${f(tax)}</b></div><div class="k"><span>الإجمالي</span><div class="big">${f(tot)}</div></div>`;
+const p=n('p'),d=p*n('dp')/100;
+$('o2').innerHTML=`<div class="k"><span>قيمة الخصم</span><b>${f(d)}</b></div><div class="k"><span>السعر بعد الخصم</span><div class="big">${f(p-d)}</div></div>`;
+const x=n('x'),y=n('y');
+$('o3').innerHTML=x?`<div class="k"><span>الفرق</span><b>${f(y-x)}</b></div><div class="k"><span>نسبة التغيّر</span><div class="big">${f((y-x)/x*100)}%</div></div>`:'<p class="s">أدخل القيمة القديمة.</p>'}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',go));go();
+</script>
+</div></body></html>

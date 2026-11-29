@@ -1,0 +1,64 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>منشئ الفواتير والإيصالات</title><style>
+:root{--bg:#0f0b1e;--card:#1a1433;--c2:#241c47;--t:#f3f0ff;--m:#a79fd0;--p:#8b5cf6;--a:#22d3ee;--ok:#34d399}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#3b1d8f55,transparent),var(--bg);color:var(--t);min-height:100vh}
+.w{max-width:760px;margin:0 auto;padding:18px}
+h1{font-size:26px;margin:10px 0 4px}h1 span{background:linear-gradient(90deg,var(--p),var(--a));-webkit-background-clip:text;color:transparent}
+p.s{color:var(--m);margin:0 0 16px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--m);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:var(--c2);color:var(--t);font:inherit;font-size:16px}
+textarea{min-height:80px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--p),#6366f1)}
+button.g{background:var(--c2);border:1px solid #ffffff22}
+.big{font-size:34px;font-weight:800;color:var(--ok)}
+.k{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ffffff18}
+.k:last-child{border:0}
+a.back{color:var(--a);text-decoration:none;font-size:14px}
+.foot{color:var(--m);font-size:12px;text-align:center;margin:20px 0}
+.w{max-width:1000px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+@media(max-width:800px){.g2{grid-template-columns:1fr}}
+.it{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:6px;margin-top:8px}
+#iv{background:#fff;color:#1b1b1f;border-radius:6px;padding:26px;font-size:14px;border-top:10px solid #6d28d9}
+#iv h2{margin:0;font-size:26px;color:#6d28d9}#iv .m{display:flex;justify-content:space-between;gap:10px;margin:12px 0}
+#iv table{width:100%;border-collapse:collapse;margin-top:10px}#iv th{background:#f1ecff;text-align:right;padding:6px}#iv td{padding:6px;border-bottom:1px solid #eee}
+#iv .tt{margin-top:12px;margin-inline-start:auto;width:60%}#iv .tt div{display:flex;justify-content:space-between;padding:3px 0}
+#iv .gt{font-weight:800;font-size:18px;color:#6d28d9;border-top:2px solid #6d28d9}
+@media print{body{background:#fff}.no{display:none!important}.w{max-width:none;padding:0}.g2{display:block}#iv{border-radius:0}}
+</style></head><body><div class="w">
+<div class="no"><a class="back" href="./">← كل الأدوات</a>
+<h1><span>منشئ الفواتير والإيصالات</span></h1>
+<p class="s">اكتب بيانات الفاتورة وشوفها بتتكوّن قدامك، وبعدين نزّلها PDF أو اطبعها. بياناتك على جهازك ومش بتتبعت لأي مكان.</p></div>
+<div class="g2"><div class="no">
+<div class="card"><div class="r"><div><label>اسم نشاطك</label><input id="sn"></div><div><label>موبايل / عنوان</label><input id="sc"></div>
+<div><label>اسم العميل</label><input id="cn"></div><div><label>رقم الفاتورة</label><input id="no" value="1"></div>
+<div><label>التاريخ</label><input id="dt" type="date"></div><div><label>العملة</label><input id="cur" value="جنيه"></div>
+<div><label>ضريبة %</label><input id="vat" type="number" inputmode="decimal" value="0"></div><div><label>خصم (مبلغ)</label><input id="disc" type="number" inputmode="decimal" value="0"></div></div>
+<label>ملاحظات</label><textarea id="nt" style="min-height:60px"></textarea></div>
+<div class="card"><b>البنود</b><div id="items"></div><button class="g" style="margin-top:10px" onclick="add()">+ بند</button></div>
+<button onclick="print()">تنزيل PDF / طباعة</button> <button class="g" onclick="demo()">بيانات تجريبية</button>
+</div><div id="iv"></div></div>
+<div class="foot no">في نافذة الطباعة اختر "حفظ كـ PDF".</div>
+<script>
+const $=i=>document.getElementById(i),E=s=>String(s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])),f=x=>x.toLocaleString('ar-EG',{maximumFractionDigits:2});
+function add(v){v=v||{};const d=document.createElement('div');d.className='it';
+d.innerHTML=`<input data-f=a placeholder="البند" value="${E(v.a)}"><input data-f=q type=number inputmode=decimal placeholder="الكمية" value="${E(v.q||1)}"><input data-f=p type=number inputmode=decimal placeholder="السعر" value="${E(v.p)}"><button class=g onclick="this.parentNode.remove();draw()">×</button>`;
+d.addEventListener('input',draw);$('items').appendChild(d);draw()}
+function rows(){return[...document.querySelectorAll('.it')].map(r=>{const o={};r.querySelectorAll('[data-f]').forEach(i=>o[i.dataset.f]=i.value);return o})}
+function draw(){const c=E($('cur').value),R=rows().filter(r=>r.a||r.p);let sub=0;
+const tr=R.map((r,i)=>{const t=(parseFloat(r.q)||0)*(parseFloat(r.p)||0);sub+=t;return`<tr><td>${f(i+1)}</td><td>${E(r.a)}</td><td>${f(parseFloat(r.q)||0)}</td><td>${f(parseFloat(r.p)||0)}</td><td>${f(t)}</td></tr>`}).join('');
+const dc=parseFloat($('disc').value)||0,vt=(sub-dc)*(parseFloat($('vat').value)||0)/100,tot=sub-dc+vt;
+$('iv').innerHTML=`<h2>فاتورة</h2><div class=m><div><b>${E($('sn').value)||'اسم النشاط'}</b><br>${E($('sc').value)}</div><div style="text-align:left">رقم: ${E($('no').value)}<br>${E($('dt').value)}</div></div>
+<div>العميل: <b>${E($('cn').value)}</b></div>
+<table><tr><th>#</th><th>البند</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${tr}</table>
+<div class=tt><div><span>المجموع</span><span>${f(sub)} ${c}</span></div>${dc?`<div><span>الخصم</span><span>- ${f(dc)} ${c}</span></div>`:''}${vt?`<div><span>الضريبة</span><span>${f(vt)} ${c}</span></div>`:''}<div class=gt><span>الإجمالي</span><span>${f(tot)} ${c}</span></div></div>
+${$('nt').value?`<p style="margin-top:14px;color:#555">${E($('nt').value)}</p>`:''}`;
+try{localStorage.inv=JSON.stringify(save())}catch(e){}}
+const ids=['sn','sc','cn','no','dt','cur','vat','disc','nt'];
+function save(){const o={};ids.forEach(i=>o[i]=$(i).value);o.items=rows();return o}
+function load(o){ids.forEach(i=>{if(o[i]!=null)$(i).value=o[i]});$('items').innerHTML='';(o.items||[]).forEach(add);if(!(o.items||[]).length)add();draw()}
+function demo(){load({sn:'مؤسسة النور للتوريدات',sc:'01000000000 - القاهرة',cn:'شركة الأمل',no:'1024',dt:new Date().toISOString().slice(0,10),cur:'جنيه',vat:'14',disc:'100',nt:'شكرًا لتعاملكم معنا. الدفع خلال 7 أيام.',items:[{a:'ورق طباعة A4 (كرتونة)',q:'5',p:'650'},{a:'أحبار طابعة',q:'3',p:'420'}]})}
+ids.forEach(i=>$(i).addEventListener('input',draw));
+try{const s=JSON.parse(localStorage.inv||'null');if(s)load(s);else{$('dt').value=new Date().toISOString().slice(0,10);add()}}catch(e){add()}
+</script>
+</div></body></html>
